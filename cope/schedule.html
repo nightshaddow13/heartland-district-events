@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schedule – COPE Weekend 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="schedule">
+<main>
+  <div class="wrap">
+    <div class="page-title">
+      <h1>Schedule</h1>
+      <p>Times in Eastern. Items tagged <span class="pill prop">proposed</span> are not final.</p>
+    </div>
+
+    <section style="padding-bottom:10px">
+      <div id="dash">
+      <div class="nowbar" id="nowbar" hidden aria-live="polite"></div>
+      <figure class="sunfig">
+        <svg viewBox="0 0 760 212" role="img" aria-label="Saturday daylight chart: sunrise 7:16 AM, sunset 5:58 PM, fully dark about 6:30 PM. Low COPE 9 AM to 1 PM, High COPE 2 to 5 PM, Night Zipline 7 to 9 PM.">
+          <defs>
+            <linearGradient id="dayg" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#f2a33a"/><stop offset=".12" stop-color="#4a7a5c"/>
+              <stop offset=".88" stop-color="#4a7a5c"/><stop offset="1" stop-color="#ff6b35"/>
+            </linearGradient>
+            <linearGradient id="duskg" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#ff6b35" stop-opacity=".85"/><stop offset="1" stop-color="#1b2340" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- sky: night base, day band, dusk fade -->
+          <rect x="40" y="20" width="680" height="88" rx="10" fill="#141b36"/>
+          <rect x="94.5" y="20" width="454" height="88" fill="url(#dayg)" opacity=".9"/>
+          <rect x="548.6" y="20" width="22.4" height="88" fill="url(#duskg)"/>
+          <!-- stars -->
+          <g fill="#cfd5ff" opacity=".7"><circle cx="600" cy="38" r="1.5"/><circle cx="640" cy="62" r="1.2"/><circle cx="690" cy="34" r="1.6"/><circle cx="665" cy="86" r="1.2"/><circle cx="70" cy="42" r="1.3"/><circle cx="60" cy="80" r="1.2"/></g>
+          <!-- sun path + sun -->
+          <path d="M94.5 108 Q321.6 -32 548.6 108" fill="none" stroke="#ffe08a" stroke-width="2" stroke-dasharray="4 5" opacity=".8"/>
+          <circle cx="321.6" cy="38" r="13" fill="#ffd25e"/><circle cx="321.6" cy="38" r="20" fill="#ffd25e" opacity=".25"/>
+          <!-- horizon -->
+          <line x1="40" y1="108" x2="720" y2="108" stroke="#0b1510" stroke-width="3"/>
+          <!-- sunrise / sunset markers -->
+          <circle cx="94.5" cy="108" r="6" fill="#ffe08a"/><circle cx="548.6" cy="108" r="6" fill="#ff6b35"/>
+          <text x="100" y="96" fill="#fff" font-size="13" font-weight="700">🌄 7:16 AM</text>
+          <text x="543" y="96" fill="#fff" font-size="13" font-weight="700" text-anchor="end">5:58 PM 🌇</text>
+          <text x="640" y="104" fill="#aab4ff" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="2">🌙 DARK ~6:30</text>
+          <!-- program blocks -->
+          <rect x="167.5" y="120" width="170" height="34" rx="8" fill="#f2a33a"/>
+          <text x="252.5" y="142" text-anchor="middle" fill="#1a1100" font-size="14" font-weight="700">LOW COPE</text>
+          <rect x="380" y="120" width="127.5" height="34" rx="8" fill="#ff6b35"/>
+          <text x="443.8" y="142" text-anchor="middle" fill="#1a0a00" font-size="14" font-weight="700">HIGH COPE</text>
+          <rect x="592.5" y="120" width="85" height="34" rx="8" fill="#7b8cff"/>
+          <text x="635" y="142" text-anchor="middle" fill="#0b1030" font-size="13" font-weight="700">NIGHT ZIP</text>
+          <!-- hour axis -->
+          <g fill="#a9b9ac" font-size="12" text-anchor="middle">
+            <line x1="40" y1="164" x2="720" y2="164" stroke="#2e4a3a"/>
+            <text x="40" y="184">6A</text><text x="125" y="184">8A</text><text x="210" y="184">10A</text><text x="295" y="184">12P</text><text x="380" y="184">2P</text><text x="465" y="184">4P</text><text x="550" y="184">6P</text><text x="635" y="184">8P</text><text x="720" y="184">10P</text>
+          </g>
+        </svg>
+        <figcaption>Saturday, Jan 23. Daylight vs. the program. Friday sunset is 5:57 PM.</figcaption>
+        <details class="sunprev"><summary>Preview the "you are here" line</summary>
+          <label>Time of day <input type="range" id="prevt" min="6" max="22" step="0.25" value="12"> <output id="prevo">live</output></label>
+          <button type="button" id="prevclear">Back to current time</button>
+        </details>
+      </figure>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Days">
+        <button class="tab" role="tab" data-day="friday">Friday</button>
+        <button class="tab" role="tab" data-day="saturday">Saturday</button>
+        <button class="tab" role="tab" data-day="sunday">Sunday</button>
+      </div>
+
+      <!-- FRIDAY -->
+      <div class="day" id="friday" role="tabpanel">
+        <div class="slot"><div class="time">5:00 PM</div><div><h3>Arrivals begin</h3><p>Park clear of all roadways (cars can't be moved once parked, unless in the main lot), text Xavier on arrival, and set up before dark. Sunset is 5:57.</p></div></div>
+        <div class="slot"><div class="time">5:00 – 6:00 PM</div><div><h3>Set up camp <span class="pill prop">proposed</span></h3><p>Get tents up before dark. Sunset is 5:57.</p></div></div>
+        <div class="slot"><div class="time">6:00 – 7:00 PM</div><div><h3>Dinner <span class="pill prop">proposed</span></h3><p>Unit-provided, or meal plan at Wood Hall. Headlamps out by 6:30.</p></div></div>
+        <div class="slot main"><div class="time">7:30 – 8:00 PM</div><div><h3>COPE Intro <span class="pill prop">proposed</span></h3><p>We'll split into groups, meet our instructors, and discuss goals for the group. <strong>Check-in happens at Jenkins Hall during this session.</strong></p></div></div>
+        <div class="slot main"><div class="time">8:00 – 9:30 PM</div><div><h3>Initiative Games <span class="pill prop">proposed</span></h3><p>Icebreaker team challenges to get your crew communicating and working together before Saturday.</p></div></div>
+        <div class="slot"><div class="time">10:30 PM</div><div><h3>Lights out</h3></div></div>
+      </div>
+
+      <!-- SATURDAY -->
+      <div class="day" id="saturday" role="tabpanel">
+        <div class="slot"><div class="time">8:00 AM</div><div><h3>Breakfast <span class="pill prop">proposed</span></h3><p>Unit-provided, or meal plan at Wood Hall.</p></div></div>
+        <div class="slot main"><div class="time">9:00 AM – 1:00 PM</div><div><h3>Low COPE</h3><p>Ground-level initiatives and team challenges. Communication, problem-solving, leadership and trust.</p></div></div>
+        <div class="slot"><div class="time">1:00 – 2:00 PM</div><div><h3>Lunch <span class="pill prop">proposed</span></h3><p>Unit-provided, or meal plan at Wood Hall. Refill water bottles and check harness-friendly clothing.</p></div></div>
+        <div class="slot main"><div class="time">2:00 – 5:00 PM</div><div><h3>High COPE</h3><p>Belayed challenges. Ages 14+ take on the high elements; younger Scouts join a modified track.</p></div></div>
+        <div class="slot"><div class="time">5:00 – 6:30 PM</div><div><h3>Dinner <span class="pill prop">proposed</span></h3><p>Unit-provided, or meal plan at Wood Hall. Warm layers and headlamps for the evening.</p></div></div>
+        <div class="slot night"><div class="time">7:00 – 9:00 PM</div><div><h3>Night Zipline</h3><p>Includes the zipline briefing and gear check. The same thrill from a different perspective, after dark.</p></div></div>
+        <div class="slot"><div class="time">10:30 PM</div><div><h3>Lights out</h3></div></div>
+      </div>
+
+      <!-- SUNDAY -->
+      <div class="day" id="sunday" role="tabpanel">
+        <div class="slot"><div class="time">8:00 AM</div><div><h3>Breakfast <span class="pill prop">proposed</span></h3><p>Unit-provided, or meal plan at Wood Hall.</p></div></div>
+        <div class="slot"><div class="time">9:00 AM</div><div><h3>Check-out opens</h3><p>See <a href="check-out.html">Check-Out</a>.</p></div></div>
+        <div class="slot main"><div class="time">11:00 AM</div><div><h3>Event ends</h3><p>Everyone checked out and clear of camp.</p></div></div>
+      </div>
+
+      <div class="notice">Weather or lightning can delay or move high elements and the zipline. Watch the <a href="groupme.html">GroupMe</a> for updates.</div>
+    </section>
+  </div>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>

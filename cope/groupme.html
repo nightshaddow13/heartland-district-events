@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GroupMe – COPE Weekend 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="groupme">
+<main>
+  <div class="wrap">
+    <div class="page-title">
+      <h1>GroupMe</h1>
+      <p>Weekend announcements, weather calls and schedule changes.</p>
+    </div>
+    <section>
+      <div class="big-link">
+        <h2 style="margin-bottom:12px">Join the COPE Weekend GroupMe</h2>
+        <a class="btn" data-groupme id="join" href="#">Join the group</a>
+        <p id="missing" style="display:none;margin-top:16px"><span class="todo">TODO: add the GroupMe join link in js/main.js (groupMeUrl)</span></p>
+      </div>
+      <div class="notice">
+        <strong>Please:</strong> keep it Scout-appropriate, use it for event info, and don't share personal info of other participants. Adult leaders can post questions here too.
+      </div>
+    </section>
+  </div>
+</main>
+<script src="js/main.js"></script>
+<script>
+  if (!window.COPE_SITE.groupMeUrl) document.getElementById("missing").style.display = "block";
+</script>
+</body>
+</html>
