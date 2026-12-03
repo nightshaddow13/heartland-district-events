@@ -7,7 +7,7 @@ Static site for events in the Heartland District of the Greater Tampa Bay Area C
 | `/` | District splash page listing events (`index.html`) |
 | `/cope/` | COPE Weekend, Jan 22-24, 2027 (`cope/`) |
 | `staticwebapp.config.json` | `/cope` to `/cope/` redirect, 404 page, security headers |
-| `.github/workflows/azure-static-web-apps.yml` | Deploys on every push to `main` |
+| `.github/workflows/azure-static-web-apps-*.yml` | Deploys on every push to `main` |
 
 ## Add an event
 
@@ -26,7 +26,7 @@ python -m http.server 8080
 
 1. In the Azure portal create a **Static Web App** (Free plan), source GitHub, this repo, branch `main`.
 2. Build preset **Custom**: app location `/`, API location blank, output location `.`.
-3. Azure adds a deployment secret to the repo. If it is not named `AZURE_STATIC_WEB_APPS_API_TOKEN`, update the name in the workflow. Delete any extra workflow Azure generates so only one deploys.
+3. Azure commits its own workflow file and deployment secret to the repo. Keep only that one workflow.
 4. Push to `main`. Add a custom domain under the app's **Custom domains** blade when ready.
 
 ## COPE site TODOs
