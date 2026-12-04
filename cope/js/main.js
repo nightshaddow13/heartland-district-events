@@ -32,6 +32,12 @@
     return t.content.firstChild;
   }
 
+  // ---- Torn-paper edge filters (used by css/style.css) ------------------------
+  document.body.insertBefore(el('<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
+    '<filter id="torn-edge" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="4" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G"/></filter>' +
+    '<filter id="torn-edge2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.045 0.06" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>' +
+    '</defs></svg>'), document.body.firstChild);
+
   // ---- Header + footer --------------------------------------------------------
   var current = (document.body.getAttribute("data-page") || "").toLowerCase();
   var links = PAGES.map(function (p) {
@@ -238,10 +244,10 @@
     dayItems(day).forEach(function (it) {
       if (!it.meal) return;
       var x1 = sx(it.s), w = sx(it.end) - x1, lab = w < 55 ? "\uD83C\uDF74" : "\uD83C\uDF74 " + it.meal.toUpperCase();
-      out += '<rect x="' + x1 + '" y="158" width="' + w + '" height="18" rx="6" fill="#e9d9a6"/>';
+      out += '<rect x="' + x1 + '" y="158" width="' + w + '" height="18" rx="6" fill="#cdb98a"/>';
       out += '<text x="' + (x1 + w / 2) + '" y="171" text-anchor="middle" fill="#2a2208" font-size="11" font-weight="700"' + (lab.length > 2 ? ' textLength="' + Math.min(lab.length * 6.5, w - 8) + '" lengthAdjust="spacingAndGlyphs"' : '') + '>' + lab + '</text>';
     });
-    out += '<g fill="#a9b9ac" font-size="12" text-anchor="middle"><line x1="40" y1="184" x2="720" y2="184" stroke="#2e4a3a"/>';
+    out += '<g fill="#6a5f48" font-size="12" text-anchor="middle"><line x1="40" y1="184" x2="720" y2="184" stroke="#a89468"/>';
     ["6A","8A","10A","12P","2P","4P","6P","8P","10P"].forEach(function (l, i) { out += '<text x="' + (40 + i * 85) + '" y="204">' + l + '</text>'; });
     out += '</g>';
     if (window.COPE_WX) out += COPE_WX.row(day, d);
