@@ -47,3 +47,4 @@ header.hero .btn.ghost:hover{background:var(--cream);color:var(--panel)}
 .pending{color:var(--muted);font-size:.9rem;font-style:italic}
 footer{background:var(--panel);color:#cdbf98;margin-top:64px;padding:28px 0;font-size:.9rem;text-align:center}
 footer a{color:var(--sun)}
+main.wrap{padding-top:40px}
