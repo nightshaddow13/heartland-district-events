@@ -22,3 +22,4 @@ h2{font-family:var(--head);text-transform:uppercase;font-size:2rem;margin:48px 0
 .event.soon{border-style:dashed;opacity:.8}
 footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0;color:var(--muted);font-size:.9rem;text-align:center}
 .pending{color:var(--muted);font-size:.9rem;font-style:italic}
+.logo{display:block;width:min(260px,60vw);height:auto;margin:0 auto 18px}
