@@ -55,3 +55,6 @@ main.wrap{padding-top:40px}
 .event.soon::after{background:#f3ead0}
 .event.soon{opacity:.9}
 .events{gap:26px}
+.event{padding:30px 22px}
+.event h3{line-height:1.15}
+.event .btn{padding:9px 16px}
