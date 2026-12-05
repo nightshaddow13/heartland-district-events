@@ -58,3 +58,7 @@ main.wrap{padding-top:40px}
 .event{padding:30px 22px}
 .event h3{line-height:1.15}
 .event .btn{padding:9px 16px}
+.fasr{display:flex;width:fit-content;margin-left:auto;margin-right:auto;align-items:center;gap:14px;margin-bottom:16px;color:#f6eed8;text-decoration:none;text-align:left;font-weight:700}
+.fasr img{height:auto;width:84px}
+.fasr small{font-weight:400;color:#cdbf98}
+.fasr:hover span{text-decoration:underline}
