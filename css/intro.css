@@ -1,0 +1,8 @@
+/* Opening animation (js/intro.js) */
+.intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+.intro-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 68%,#c9741a 0,#4a5a35 28%,#2c3a2b 58%,#18241a 100%)}
+.intro-scene{position:absolute;left:0;bottom:0;width:100%;height:min(62vh,640px)}
+.intro-logo{position:relative;width:min(400px,78vw,48vh);height:auto;filter:drop-shadow(0 8px 22px rgba(0,0,0,.5)) drop-shadow(0 0 28px rgba(234,146,46,.45));animation:intro-logo-in .9s ease-out backwards}
+.intro-bit{position:absolute;left:0;top:0;pointer-events:none}
+.intro-on header.hero .logo{visibility:hidden}
+@keyframes intro-logo-in{from{opacity:0;transform:scale(.8)}}
