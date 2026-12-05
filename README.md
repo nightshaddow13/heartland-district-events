@@ -21,18 +21,18 @@ Events live in one file, `data/events.json`. The home page cards and the FASR si
 
    ```json
    {
-     "id": "spookoree-2027",
-     "title": "Spookoree",
-     "start": "2027-10-22",
-     "end": "2027-10-24",
+     "id": "example-event-2027",
+     "title": "Example Event",
+     "start": "2027-06-04",
+     "end": "2027-06-06",
      "venue": "fasr",
      "location": "Flaming Arrow Scout Reservation (FASR)",
-     "audience": "Cubs",
+     "audience": "Scouts BSA",
      "cost": "Youth $10 · Adults $7",
      "note": "One-line description.",
      "status": "open",
-     "councilSid": "123456",
-     "links": [{ "label": "Register", "url": "https://scoutingevent.com/..." }]
+     "councilSid": "000000",
+     "links": [{ "label": "Register", "url": "https://scoutingevent.com/example" }]
    }
    ```
 
@@ -55,7 +55,7 @@ Fields:
 | `councilSid` | no | Council calendar ID, digits in quotes. |
 | `links` | no | `label` plus an absolute `https://` URL. The first link is the main button. |
 
-Leave out any optional field you don't know. Don't use empty strings or placeholder text. An event with its own page (like COPE) gets a folder such as `spookoree/` with its own `index.html` using relative links; link to it from `links`, and add a redirect for the folder in `staticwebapp.config.json` like the `/cope` one.
+Leave out any optional field you don't know. Don't use empty strings or placeholder text. An event with its own page (like COPE) gets a folder such as `example/` with its own `index.html` using relative links; link to it from `links`, and add a redirect for the folder in `staticwebapp.config.json` like the `/cope` one.
 
 ### Reading the feed from another site
 
