@@ -73,7 +73,7 @@
     "<footer><div class=\"wrap\">" +
       "<p><strong>COPE Weekend " + SITE.year + "</strong> &middot; Greater Tampa Bay Area Council &middot; Heartland District<br>" +
       "Flaming Arrow Scout Reservation, 1201 Boy Scout Camp Rd, Lake Wales, FL 33898</p>" +
-      '<p><a href="' + SITE.eventUrl + '">Official event page</a> &middot; <a href="' + SITE.registrationUrl + '">Registration</a> &middot; <a href="' + SITE.mapsUrl + '">Directions</a> &middot; <a href="/">All Heartland District events</a></p>' +
+      '<p><a href="' + SITE.eventUrl + '">Official event page</a> &middot; <a href="' + SITE.registrationUrl + '">Registration</a> &middot; <a href="' + SITE.mapsUrl + '">Directions</a> &middot; <a href="https://fasr.goss.quest">Camp website</a> &middot; <a href="/">All Heartland District events</a></p>' +
     "</div></footer>"
   ));
 
