@@ -1,0 +1,74 @@
+{
+  "updated": "2026-12-05T16:07:12Z",
+  "events": [
+    {
+      "id": "cope-2027",
+      "title": "COPE Weekend",
+      "start": "2027-01-22",
+      "end": "2027-01-24",
+      "venue": "fasr",
+      "location": "Flaming Arrow Scout Reservation, Lake Wales, FL",
+      "audience": "Scouts BSA and Venturing",
+      "note": "Low COPE, High COPE and a night zipline, plus Friday night initiative games.",
+      "status": "open",
+      "councilSid": "276329",
+      "links": [
+        { "label": "Event details", "url": "https://heartland.goss.quest/cope/" },
+        { "label": "Register", "url": "https://scoutingevent.com/089-122082-276329" }
+      ]
+    },
+    {
+      "id": "rescueree-2027",
+      "title": "Rescueree",
+      "start": "2027-02-19",
+      "end": "2027-02-21",
+      "venue": "fasr",
+      "location": "Flaming Arrow Scout Reservation (FASR)",
+      "cost": "Youth $10 · Adults $7 · Meal plan $20",
+      "note": "Director: Carlos Gonzolez",
+      "status": "open",
+      "councilSid": "270512",
+      "links": [
+        { "label": "Register", "url": "https://scoutingevent.com/089-119039" }
+      ]
+    },
+    {
+      "id": "arrows-axles-altitude-2027",
+      "title": "Arrows, Axles & Altitude",
+      "start": "2027-03-13",
+      "end": "2027-03-13",
+      "venue": "fasr",
+      "location": "Flaming Arrow Scout Reservation (FASR)",
+      "audience": "Cubs and Scouts BSA",
+      "note": "Target sports, climbing and Pinewood Derby. Camping is optional; reserve unit campsites separately.",
+      "status": "soon"
+    },
+    {
+      "id": "fishing-derby-2027",
+      "title": "Fishing Derby",
+      "start": "2027-04-04",
+      "end": "2027-04-04",
+      "venue": "tba",
+      "audience": "Cubs and Scouts BSA",
+      "status": "soon"
+    },
+    {
+      "id": "merit-badge-day-2027-04",
+      "title": "District Merit Badge Day",
+      "start": "2027-04-24",
+      "end": "2027-04-24",
+      "venue": "tba",
+      "audience": "Scouts BSA",
+      "status": "soon"
+    },
+    {
+      "id": "merit-badge-day-2027-11",
+      "title": "District Merit Badge Day",
+      "start": "2027-11-13",
+      "end": "2027-11-13",
+      "venue": "tba",
+      "audience": "Scouts BSA",
+      "status": "soon"
+    }
+  ]
+}

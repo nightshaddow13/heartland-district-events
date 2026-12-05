@@ -1,9 +1,22 @@
 {
   "routes": [
-    { "route": "/cope", "redirect": "/cope/", "statusCode": 301 }
+    {
+      "route": "/cope",
+      "redirect": "/cope/",
+      "statusCode": 301
+    },
+    {
+      "route": "/data/*",
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=300"
+      }
+    }
   ],
   "responseOverrides": {
-    "404": { "rewrite": "/404.html" }
+    "404": {
+      "rewrite": "/404.html"
+    }
   },
   "globalHeaders": {
     "X-Content-Type-Options": "nosniff",

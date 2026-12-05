@@ -1,0 +1,17 @@
+name: Validate events
+
+# Checks data/events.json on pull requests. This workflow never deploys;
+# deploys still happen only from the Azure workflow when changes land on main.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate data/events.json
+        run: node scripts/validate-events.mjs data/events.json
