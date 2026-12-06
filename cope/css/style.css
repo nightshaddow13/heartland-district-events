@@ -243,3 +243,6 @@ footer{background:var(--navy);border-top:4px solid var(--gold);color:#cfd6e8}
 footer a{color:var(--gold)}
 @media print{.hero::before{display:none}.card::before,.card::after,.slot::before,.slot::after{display:none}}
 .slot.main{border-left:0}
+
+/* seasonal icicles hang from the visible torn edge of the hero (it sits ~30px above the hero box bottom) */
+body .hero>.xg-ice,body .hero>.xg-drop{top:calc(100% - 29px)}
