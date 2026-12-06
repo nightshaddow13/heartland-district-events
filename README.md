@@ -75,6 +75,12 @@ python -m http.server 8080
 3. Azure commits its own workflow file and deployment secret to the repo. Keep only that one workflow.
 4. Push to `main`. Add a custom domain under the app's **Custom domains** blade when ready.
 
+## Seasonal decorations
+
+`js/season.js` + `css/season.css` add a holiday garland, lights, ornaments, falling snow and icicles (some icicles slowly drop and shatter). Garland/lights/ornaments run the day after Thanksgiving through Jan 7; snow and icicles through the end of February. Visitors can switch them off with the button in the footer (remembered in localStorage).
+
+Preview any time of year: `?season=on` (everything), `?season=winter` (snow + icicles), `?season=off`. With `prefers-reduced-motion` the lights are static and there is no falling snow, pile growth or easing. All overlay elements are `aria-hidden` and ignore clicks; no inline scripts or styles are used.
+
 ## COPE site TODOs
 
 - GroupMe link: set `groupMeUrl` in `cope/js/main.js`.

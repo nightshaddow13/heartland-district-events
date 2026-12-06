@@ -1,0 +1,41 @@
+/* Seasonal decor (js/season.js). Also makes the footer sit at the bottom of short pages. */
+body{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1 0 auto}
+main.wrap{width:100%}
+
+html.xmas body,html.winter body{position:relative}
+html.xmas .hero,html.winter .hero{position:relative}
+html.xmas .tentative,html.winter .tentative{position:relative}
+html.xmas .hero{padding-top:82px}
+html.xmas.no-hero main{padding-top:64px}
+html.winter footer{padding-bottom:64px}
+html.xmas footer{padding-bottom:104px}
+
+.xmas-lights{position:absolute;left:0;right:0;z-index:40;pointer-events:none;overflow:hidden}
+.xmas-lights svg{display:block}
+.xmas-drift{position:absolute;bottom:0;left:0;right:0;height:46px;z-index:42;pointer-events:none;filter:drop-shadow(0 -2px 4px rgba(0,0,0,.18))}
+.xmas-drift svg{display:block}
+.xmas-drift.grow svg{transform-origin:50% 100%;animation:drift-grow 150s linear forwards}
+@keyframes drift-grow{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+.xmas-snow{position:fixed;inset:0;width:100%;height:100%;z-index:41;pointer-events:none}
+
+/* Icicles hang from the bottom edge of the header, banner or hero they live in. CSS positions them, so they never lag. */
+.hero>.xg-ice,.tentative>.xg-ice,.site-header>.xg-ice{position:absolute;left:0;top:calc(100% + 3px);width:100%;height:62px;z-index:39;pointer-events:none}
+.hero>.xg-drop,.tentative>.xg-drop,.site-header>.xg-drop{position:absolute;left:0;top:calc(100% + 3px);width:100%;height:0;z-index:39;pointer-events:none}
+.xg-piece{position:absolute;pointer-events:none;overflow:visible}
+
+.xo{transform-box:fill-box;transform-origin:50% 0;animation:xo-sway 4s ease-in-out infinite alternate}
+@keyframes xo-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.xl ellipse{opacity:.95}
+.xmas-lights .xh{opacity:.35}.xmas-lights .xs{fill:#fff!important;opacity:.85}
+/* Bulbs: sunset orange, gold, coral and lake teal */
+.xmas-lights .xl0 ellipse{fill:#ea922e}.xmas-lights .xl1 ellipse{fill:#ffd23f}.xmas-lights .xl2 ellipse{fill:#e5543a}.xmas-lights .xl3 ellipse{fill:#3aa7b5}
+.xmas-lights[data-mode="wave"] .xl{animation:xl-wave 2.6s ease-in-out infinite}
+@keyframes xl-wave{0%,100%{opacity:.4}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.xo{animation:none}.xmas-lights .xl{animation:none!important}}
+
+/* The button at the bottom that turns the decorations off */
+.xmas-opt{margin-top:14px;text-align:center}
+.xmas-toggle{font:inherit;font-size:.85rem;color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;padding:5px 14px;cursor:pointer;opacity:.85}
+.xmas-toggle:hover,.xmas-toggle:focus-visible{opacity:1;background:rgba(255,255,255,.12)}
+@media print{.xmas-lights,.xmas-drift,.xmas-snow,.xg-ice,.xg-drop,.xmas-opt{display:none!important}}
