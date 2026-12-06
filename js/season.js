@@ -224,10 +224,13 @@
     function go() {
       if (layer !== dropLayer) return;
       if (document.hidden) return schedule(3000);
-      const vis = strip.items.filter((it) => it.x > 20 && it.x < innerWidth - 40);
-      if (!vis.length) return schedule(6000);
+      const top0 = layer.getBoundingClientRect().top;
+      // any icicle whose tip is currently on screen, picked at random
+      const vis = strip.items.filter((it) => it.x > 8 && it.x < innerWidth - 24 && top0 + it.len + 3 > 0 && top0 + it.len + 3 < innerHeight - 80);
+      if (!vis.length) return schedule(4000);
       const it = vis[Math.floor(Math.random() * vis.length)];
-      const fall = 130 + Math.random() * 60, sway = (Math.random() - 0.5) * 14;
+      const fall = Math.max(60, innerHeight - 8 - (top0 + it.len + 3)), sway = (Math.random() - 0.5) * 30;
+      const dur = Math.round(1100 + 1500 * Math.sqrt(fall / 600));
       const piece = node("svg", { width: it.bw, height: it.len + 4, viewBox: "0 0 " + it.bw + " " + (it.len + 4), class: "xg-piece" });
       piece.append(node("path", { d: iciclePath(it.bw, it.len, it.tip), fill: ICE_FILL, stroke: ICE_EDGE, "stroke-width": 1.1, "stroke-linejoin": "round" }), node("path", { d: "M" + (it.bw * 0.28).toFixed(1) + " 3 L" + (it.bw * 0.45).toFixed(1) + " 3 L" + (it.tip - 0.5).toFixed(1) + " " + (it.len * 0.7).toFixed(1) + " Z", fill: "#fff", opacity: 0.9 }));
       piece.style.left = it.x + "px";
@@ -240,7 +243,7 @@
         if (layer !== dropLayer) return;
         return piece.animate(
           [{ transform: "translate(0,0) rotate(0deg)" }, { transform: "translate(" + sway * 0.4 + "px," + fall * 0.25 + "px) rotate(" + sway * 0.5 + "deg)", offset: 0.35 }, { transform: "translate(" + sway + "px," + fall + "px) rotate(" + sway * 1.6 + "deg)" }],
-          { duration: 3000, easing: "cubic-bezier(.45,.05,.9,.55)", fill: "forwards" }
+          { duration: dur, easing: "cubic-bezier(.45,.05,.9,.55)", fill: "forwards" }
         ).finished.then(() => {
           if (layer !== dropLayer) return;
           piece.remove();
@@ -259,7 +262,7 @@
         box.append(shard);
         const dx = Math.cos(ang) * v, dy = Math.sin(ang) * v;
         shard.animate(
-          [{ transform: "translate(0,0) rotate(0deg)", opacity: 1 }, { transform: "translate(" + dx * 0.6 + "px," + (dy - 6) + "px) rotate(" + (s % 2 ? 90 : -90) + "deg)", opacity: 1, offset: 0.35 }, { transform: "translate(" + dx + "px," + (dy + 46) + "px) rotate(" + (s % 2 ? 220 : -220) + "deg)", opacity: 0 }],
+          [{ transform: "translate(0,0) rotate(0deg)", opacity: 1 }, { transform: "translate(" + dx * 0.6 + "px," + (dy - 6) + "px) rotate(" + (s % 2 ? 90 : -90) + "deg)", opacity: 1, offset: 0.35 }, { transform: "translate(" + dx + "px," + (dy + 12) + "px) rotate(" + (s % 2 ? 220 : -220) + "deg)", opacity: 0 }],
           { duration: 1000 + Math.random() * 500, easing: "ease-out", fill: "forwards" }
         ).finished.then(() => shard.remove()).catch(() => shard.remove());
       }
