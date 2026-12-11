@@ -20,6 +20,9 @@ html.xmas footer{padding-bottom:104px}
 .xmas-snow{position:fixed;inset:0;width:100%;height:100%;z-index:41;pointer-events:none}
 
 /* Icicles hang from the bottom edge of the header, banner or hero they live in. CSS positions them, so they never lag. */
+html.xmas .page-title,html.winter .page-title{position:relative}
+.page-title>.xg-ice{position:absolute;left:0;top:calc(100% + 2px);width:100%;height:62px;z-index:39;pointer-events:none}
+.page-title>.xg-drop{position:absolute;left:0;top:calc(100% + 2px);width:100%;height:0;z-index:39;pointer-events:none}
 .hero>.xg-ice,.tentative>.xg-ice,.site-header>.xg-ice{position:absolute;left:0;top:calc(100% + 3px);width:100%;height:62px;z-index:39;pointer-events:none}
 .hero>.xg-drop,.tentative>.xg-drop,.site-header>.xg-drop{position:absolute;left:0;top:calc(100% + 3px);width:100%;height:0;z-index:39;pointer-events:none}
 .xg-piece{position:absolute;pointer-events:none;overflow:visible}

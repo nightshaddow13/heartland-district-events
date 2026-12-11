@@ -224,9 +224,9 @@
     function go() {
       if (layer !== dropLayer) return;
       if (document.hidden) return schedule(3000);
-      const top0 = layer.getBoundingClientRect().top;
+      const lr = layer.getBoundingClientRect(), top0 = lr.top, left0 = lr.left;
       // any icicle whose tip is currently on screen, picked at random
-      const vis = strip.items.filter((it) => it.x > 8 && it.x < innerWidth - 24 && top0 + it.len + 3 > 0 && top0 + it.len + 3 < innerHeight - 80);
+      const vis = strip.items.filter((it) => left0 + it.x > 8 && left0 + it.x < innerWidth - 24 && top0 + it.len + 3 > 0 && top0 + it.len + 3 < innerHeight - 80);
       if (!vis.length) return schedule(4000);
       const it = vis[Math.floor(Math.random() * vis.length)];
       const fall = Math.max(60, innerHeight - 8 - (top0 + it.len + 3)), sway = (Math.random() - 0.5) * 30;
@@ -284,7 +284,8 @@
   let frameBox = null, pile = null, builtFor = "";
   const parts = () => {
     const hero = document.querySelector(".hero"), banner = document.querySelector(".tentative"), bar = document.querySelector(".site-header");
-    const iceAt = hero || banner || bar;
+    const title = document.querySelector(".page-title"); // inner COPE pages: hang from the line under the title
+    const iceAt = hero || title || banner || bar;
     // Where the garland starts: inside the hero when there is one, otherwise just under the header and banner.
     const top = hero ? Math.max(0, Math.round(hero.getBoundingClientRect().top + scrollY)) : banner ? banner.offsetTop + banner.offsetHeight : bar ? bar.offsetHeight : 0;
     return { hero, iceAt, top };
@@ -323,7 +324,7 @@
     document.querySelectorAll(".xg-ice").forEach((e) => e.remove());
     if (!iceAt) return;
     shownAt = iceAt;
-    const strip = icicles(w || Math.max(document.documentElement.clientWidth, 320));
+    const strip = icicles(Math.round(iceAt.getBoundingClientRect().width) || w || Math.max(document.documentElement.clientWidth, 320));
     iceAt.append(strip); // inside the header/banner/hero, positioned by CSS
     startDrops(iceAt, strip);
   }
